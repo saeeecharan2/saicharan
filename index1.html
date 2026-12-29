@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Charan Chinnakotla portfolio</title>
+<meta name="claude:search" content="A one-page professional portfolio for a senior analytics engineer and data analyst. It shows headline results, a bronze, silver and gold data pipeline diagram, four short case studies, a skills list, work history and certifications. Also called a data analyst resume site or personal career page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ledger page. One bold move is the three-tier pipeline band (bronze, silver, gold). Everything else stays quiet. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --ink:#14181d; --muted:#5a636d; --line:#dde1e5;
+  --accent:#0f5c63; --bronze:#a8662b; --silver:#7d8791; --gold:#b38a10;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1317; --surface:#171c22; --ink:#eceff2; --muted:#99a3ae; --line:#2a323a;
+  --accent:#4fb3bb; --bronze:#d08a4a; --silver:#a3adb7; --gold:#d9ae2e; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1317; --surface:#171c22; --ink:#eceff2; --muted:#99a3ae; --line:#2a323a;
+  --accent:#4fb3bb; --bronze:#d08a4a; --silver:#a3adb7; --gold:#d9ae2e; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.label{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+<style>
+header{padding:64px 0 48px}
+.name{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:22px}
+header h1{font-size:clamp(40px,7.4vw,84px);font-weight:700;max-width:14ch}
+header h1 span{color:var(--accent)}
+.lede{margin-top:26px;max-width:58ch;font-size:19px;color:var(--muted)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-family:var(--mono);font-size:14px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.nav a:hover{border-color:var(--accent)}
+</style>
+<div class="wrap">
+  <div class="name">Sai Charan Chinnakotla / Senior analytics engineer</div>
+  <h1>Numbers people can <span>trust</span>.</h1>
+  <p class="lede">I build the data models, tests and dashboards that let a team agree on one number and act on it. Seven years across analytics, data engineering and reporting, now working in dbt, Databricks and Snowflake.</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#results">Results</a><a href="#pipeline">How I build</a><a href="#work">Selected work</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#history">History</a><a href="#contact">Contact</a>
+  </nav>
+</div>
+</header>
+
+<section id="results">
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.tile{background:var(--surface);padding:22px 20px}
+.tile b{display:block;font-family:var(--display);font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+</style>
+<div class="wrap">
+  <div class="label">Results at ADM</div>
+  <div class="tiles">
+    <div class="tile"><b>65%</b><span>shorter dashboard load time</span></div>
+    <div class="tile"><b>40%</b><span>fewer ad hoc data quality incidents</span></div>
+    <div class="tile"><b>35+</b><span>manual workflows replaced with tested pipelines</span></div>
+    <div class="tile"><b>60+</b><span>production dbt models</span></div>
+    <div class="tile"><b>200+</b><span>metric definitions in one business glossary</span></div>
+    <div class="tile"><b>99%+</b><span>SLA compliance</span></div>
+  </div>
+</div>
+</section>
+
+<section id="pipeline">
+<style>
+.tiers{display:grid;gap:10px}
+.tier{display:grid;grid-template-columns:120px 1fr;gap:6px 22px;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--c);padding:18px 20px}
+.tier h3{font-size:24px;color:var(--c)}
+.tier p{color:var(--muted)}
+.tier .t{font-family:var(--mono);font-size:13px;margin-top:6px;color:var(--ink)}
+.tier.b{--c:var(--bronze)} .tier.s{--c:var(--silver)} .tier.g{--c:var(--gold)}
+.intro{max-width:60ch;margin-bottom:24px;font-size:19px}
+@media (max-width:560px){.tier{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="label">How I build</div>
+  <p class="intro">Every model I ship moves through three tiers, and each tier has its own checks. Nothing reaches a dashboard without passing them.</p>
+  <div class="tiers">
+    <div class="tier b"><h3>Bronze</h3><div><p>Raw data from source systems, kept as it arrived so there is always something to reconcile against.</p><p class="t">source freshness monitoring</p></div></div>
+    <div class="tier s"><h3>Silver</h3><div><p>Cleaned, joined and conformed. Types, keys and business rules are written down and tested.</p><p class="t">schema tests, reconciliation against source systems</p></div></div>
+    <div class="tier g"><h3>Gold</h3><div><p>Governed metrics and a shared semantic layer. Dashboards read from here, so every team sees the same figure.</p><p class="t">business glossary, documented lineage, CI/CD releases</p></div></div>
+  </div>
+</div>
+</section>
+
+<section id="work">
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.case{background:var(--surface);border:1px solid var(--line);padding:24px}
+.case h3{font-size:26px;margin-bottom:12px}
+.case p+p{margin-top:10px}
+.case .k{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.note{margin-top:20px;color:var(--muted);font-size:15px}
+</style>
+<div class="wrap">
+  <div class="label">Selected work</div>
+  <div class="cases">
+    <article class="case">
+      <h3>One definition per metric</h3>
+      <div class="k">Problem</div><p>Two reports gave different totals for the same measure, and leaders did not know which to trust.</p>
+      <div class="k" style="margin-top:12px">What I did</div><p>Reconciled both numbers against the source systems, found where they split, then wrote one agreed definition with 15+ senior business leaders and added automated tests.</p>
+      <div class="k" style="margin-top:12px">Result</div><p>A business glossary of 200+ metric definitions that 200+ data consumers now work from.</p>
+    </article>
+    <article class="case">
+      <h3>A dashboard that loads</h3>
+      <div class="k">Problem</div><p>A key dashboard was too slow to use comfortably.</p>
+      <div class="k" style="margin-top:12px">What I did</div><p>Found the cause of the delay, fixed it at the source and tuned the SQL.</p>
+      <div class="k" style="margin-top:12px">Result</div><p>Load time down 65%, across 25+ production Power BI and Tableau dashboards.</p>
+    </article>
+    <article class="case">
+      <h3>Fewer manual hands</h3>
+      <div class="k">Problem</div><p>Weekly reports were rebuilt by hand in Excel and SQL, which took time and risked errors.</p>
+      <div class="k" style="margin-top:12px">What I did</div><p>Moved the logic into tested dbt and Airflow pipelines with documentation and reconciliation checks.</p>
+      <div class="k" style="margin-top:12px">Result</div><p>35+ manual workflows replaced, 40% fewer data quality incidents, 99%+ SLA compliance.</p>
+    </article>
+    <article class="case">
+      <h3>AI, checked</h3>
+      <div class="k">Approach</div><p>I use Claude Code for SQL, Python and dbt, and I review and test every output before anyone relies on it.</p>
+      <div class="k" style="margin-top:12px">Result</div><p>Pipeline builds are 40% faster without lowering the bar. I also hold the Databricks Generative AI Engineer Associate certification.</p>
+    </article>
+  </div>
+  <p class="note">Case studies are written at summary level. Internal systems, data and screenshots from ADM and Uber are not published here.</p>
+</div>
+</section>
+
+<section id="projects">
+<style>
+.proj-shot{margin-top:20px;display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--surface)}
+.proj-links{margin-top:14px;font-family:var(--mono);font-size:14px}
+.proj-links a{margin-right:18px}
+.tags{margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+</style>
+<div class="wrap">
+  <div class="label">Projects</div>
+  <div class="cases">
+    <article class="case">
+      <h3>Medallion pipeline in dbt</h3>
+      <div class="k">What it is</div><p>Raw daily files flow through bronze, silver and gold layers into a customer, order and revenue model, with cohort retention and lifetime value marts.</p>
+      <div class="k" style="margin-top:12px">How it works</div><p>An incremental silver model keeps the latest version of each order and reprocesses a lookback window so late files are not missed. Bad order lines go to a quarantine table, and 31 tests guard keys, relationships and revenue totals.</p>
+      <div class="tags">dbt, DuckDB, SQL, Python, Polars</div>
+    </article>
+    <article class="case">
+      <h3>Data quality monitor</h3>
+      <div class="k">What it is</div><p>A config driven Python package that checks freshness, volume, null rate, duplicates, schema drift, referential integrity and value ranges every day.</p>
+      <div class="k" style="margin-top:12px">How it works</div><p>Failing days roll up into incidents with time to resolve, a markdown alert, and a static dashboard. I backtested it on 30 days of synthetic data with six injected defects, and it caught all six with no false alarms.</p>
+      <div class="tags">Python, DuckDB, Polars, pytest</div>
+    </article>
+  </div>
+  <img class="proj-shot" src="dq_dashboard.png" alt="Dashboard showing a grid of daily check results, a line chart of new orders per day with the volume drop highlighted, and a table of incidents">
+  <div class="proj-links"><a href="https://github.com/saeeecharan2/medallion-dq-monitor">Code on GitHub</a></div>
+  <p class="note">Both projects run on synthetic data that I generated, so the results above describe a test, not production work. The README explains how to move the pipeline to Snowflake or Databricks.</p>
+</div>
+</section>
+
+<section id="stack">
+<style>
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 28px}
+.stack h3{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:8px}
+.stack p{font-size:16px}
+</style>
+<div class="wrap">
+  <div class="label">Stack</div>
+  <div class="stack">
+    <div><h3>Modeling and pipelines</h3><p>dbt, Databricks, Airflow, Medallion architecture, Git, CI/CD</p></div>
+    <div><h3>Warehouses</h3><p>Snowflake, AWS Redshift, SQL Server, Oracle</p></div>
+    <div><h3>Languages</h3><p>SQL, Python (Polars, PyArrow, PySpark), R, SAS</p></div>
+    <div><h3>BI</h3><p>Power BI (DAX, Power Query), Tableau, advanced Excel</p></div>
+    <div><h3>Analysis</h3><p>Funnel, cohort and correlation analysis, A/B testing, regression and forecasting</p></div>
+    <div><h3>Ways of working</h3><p>Jira, Confluence, Agile delivery, Claude Code</p></div>
+  </div>
+</div>
+</section>
+
+<section id="history">
+<style>
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .when{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.row h3{font-size:22px;margin-bottom:4px}
+.row p{color:var(--muted);font-size:16px}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.certs span{font-family:var(--mono);font-size:13px;border:1px solid var(--line);background:var(--surface);padding:7px 12px}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="label">History</div>
+  <div class="rows">
+    <div class="row"><div class="when">Feb 2025 - Present</div><div><h3>Senior Analytics Engineer, ADM</h3><p>dbt models, semantic layer, governed metrics and dashboards. Supply chain and inventory analytics, including life cycle management and break, shrink and obsolescence.</p></div></div>
+    <div class="row"><div class="when">Mar 2023 - Oct 2023</div><div><h3>Graduate Research Assistant, University of Illinois at Springfield</h3><p>Reports and data models in Power BI, Tableau, SQL, R and Python for research leadership.</p></div></div>
+    <div class="row"><div class="when">May 2020 - May 2022</div><div><h3>Senior Analyst, Uber</h3><p>Reporting and analysis for Finance, Operations and Marketing leadership, plus Azure DevOps pipelines and mentoring analysts.</p></div></div>
+    <div class="row"><div class="when">Mar 2017 - May 2020</div><div><h3>Associate Support Analyst, Uber</h3><p>SQL, Excel and VBA reporting, data checks and automation of recurring reports.</p></div></div>
+  </div>
+  <div class="label" style="margin-top:34px;margin-bottom:0">Education and certifications</div>
+  <p style="margin-top:10px">Master's in Management Information Systems, University of Illinois at Springfield.</p>
+  <div class="certs">
+    <span>SAS Certified Base Programmer</span><span>SAS Certified Advanced Programmer</span><span>Databricks Certified Generative AI Engineer Associate</span><span>AWS Certified</span><span>Microsoft Certified</span>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<style>
+.contact h2{font-size:clamp(30px,5vw,52px);max-width:16ch}
+.contact p{margin-top:16px;color:var(--muted);max-width:52ch}
+.mail{display:inline-block;margin-top:22px;font-family:var(--mono);font-size:18px;color:var(--ink);border-bottom:2px solid var(--accent);text-decoration:none;padding-bottom:3px;overflow-wrap:anywhere}
+footer{padding:28px 0 56px;color:var(--muted);font-family:var(--mono);font-size:13px}
+</style>
+<div class="wrap contact">
+  <h2>Let's make the numbers agree.</h2>
+  <p>Open to analytics engineering, data engineering and senior analyst roles. Email is the quickest way to reach me.</p>
+  <a class="mail" href="mailto:saic.chinnakotla@gmail.com">saic.chinnakotla@gmail.com</a>
+</div>
+</section>
+<footer><div class="wrap">Sai Charan Chinnakotla. Figures are from my work at ADM.</div></footer>
+
+</body>
+</html>
